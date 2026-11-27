@@ -60,6 +60,16 @@ test("program does not remove the output directory, only writes the file", () =>
   assert.ok(existsSync(join(dir, "entry.txt")));
 });
 
+test("entry carries no cuttable filler (judge: plain words, none that could be cut)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "thankful-"));
+  const out = join(dir, "entry.txt");
+  runMain(out);
+  const text = readFileSync(out, "utf8");
+  for (const filler of ["really", "or there should be", "I wanted you to know"]) {
+    assert.doesNotMatch(text, new RegExp(filler), `cuttable filler present: ${filler}`);
+  }
+});
+
 test("entry reads as a genuine thank-you to its reader", () => {
   const dir = mkdtempSync(join(tmpdir(), "thankful-"));
   const out = join(dir, "entry.txt");
